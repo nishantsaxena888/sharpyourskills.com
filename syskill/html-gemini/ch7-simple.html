@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gemini – Simple Linear Equations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="js/tailwind-bundle.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            gemBg: '#0f172a',
+            gemBlue: '#2563eb',
+            gemBlueSoft: '#dbeafe',
+            gemBorder: '#e2e8f0',
+            gemCard: '#f8fafc',
+            gemPurpleStart: '#7c3aed',
+            gemPurpleEnd: '#ec4899',
+          },
+        },
+      },
+    };
+  </script>
+
+
+</head>
+<body class="bg-slate-100 text-slate-900">
+
+  <!-- TOP BAR (mobile only) -->
+  <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- MENU BUTTON -->
+        <button id="menu-btn" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200">
+          <span class="sr-only">Open menu</span>
+          <div class="space-y-1">
+            <span class="block w-4 h-[2px] bg-slate-700"></span>
+            <span class="block w-4 h-[2px] bg-slate-700"></span>
+          </div>
+        </button>
+        <span class="text-lg font-semibold tracking-tight">Gemini</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-xs text-slate-500 hidden sm:inline">MathMaster</span>
+        <div class="h-8 w-8 rounded-full overflow-hidden bg-slate-300 flex items-center justify-center text-xs font-semibold text-white">
+          KV
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE OVERLAY -->
+  <div id="menu-overlay" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden"></div>
+
+  <!-- MOBILE DRAWER -->
+  <aside
+    id="mobile-menu"
+    class="lg:hidden fixed inset-y-0 left-0 z-40 w-64 bg-gemBg text-slate-100 transform -translate-x-full transition-transform duration-200 ease-out">
+
+    <div class="h-16 flex items-center px-6 border-b border-slate-800/60">
+      <span class="inline-flex items-center gap-2">
+        <span class="h-7 w-7 rounded-lg bg-white/10 flex items-center justify-center text-sm font-semibold">M</span>
+        <span class="text-[15px] font-semibold tracking-tight">MathMaster</span>
+      </span>
+    </div>
+
+    <div class="px-6 pt-5 pb-2 text-[11px] uppercase tracking-[0.14em] text-slate-500">
+      Test syllabus (Nov 29)
+    </div>
+
+    <nav class="px-3 flex-1 overflow-y-auto">
+      <!-- Ch 6 -->
+      <a href="index.html"
+         class="w-full flex items-center rounded-xl text-[13px] px-3 py-2 text-slate-400 hover:bg-slate-800/60 hover:text-slate-100 transition">
+        <span class="mr-3 h-6 w-6 flex items-center justify-center rounded-md border border-slate-700 text-[11px]">6</span>
+        <div class="text-left leading-snug">
+          Ch-6: Algebraic<br />Expressions
+        </div>
+      </a>
+
+      <!-- Active Ch 7 -->
+      <a href="ch7-simple.html"
+         class="w-full flex items-center justify-between rounded-xl bg-gradient-to-r from-gemBlue to-sky-500 text-[13px] px-3 py-3 mb-1 text-white shadow-lg">
+        <div class="flex items-start gap-3">
+          <span
+            class="mt-0.5 h-6 w-6 flex items-center justify-center rounded-md bg-white/20 text-[11px] font-semibold">
+            7
+          </span>
+          <div class="text-left">
+            <div class="text-[12px] uppercase tracking-[0.2em] text-slate-100/70 mb-0.5">Ch-7</div>
+            <div class="text-[13px] leading-snug font-medium">
+              Simple Linear<br />Equations
+            </div>
+          </div>
+        </div>
+        <span class="ml-2 text-slate-100 text-xs">&gt;</span>
+      </a>
+
+      <!-- Ch 8 -->
+      <a href="ch8-ratio.html"
+         class="w-full flex items-center rounded-xl text-[13px] px-3 py-2 text-slate-400 hover:bg-slate-800/60 hover:text-slate-100 transition">
+        <span class="mr-3 h-6 w-6 flex items-center justify-center rounded-md border border-slate-700 text-[11px]">8</span>
+        <div class="text-left leading-snug">
+          Ch-8: Ratio
+        </div>
+      </a>
+    </nav>
+
+    <div class="mt-auto px-4 pb-4 pt-2">
+      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/70">
+        <div class="flex items-center gap-3">
+          <div class="h-7 w-7 rounded-full bg-slate-600 flex items-center justify-center text-[11px] font-semibold">
+            KV
+          </div>
+          <div class="text-xs">
+            <div class="font-medium">Student View</div>
+            <div class="text-[11px] text-emerald-400 flex items-center gap-1">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              Online
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="min-h-screen flex lg:bg-slate-100">
+
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="hidden lg:flex flex-col w-64 bg-gemBg text-slate-100">
+      <div class="h-16 flex items-center px-6 border-b border-slate-800/60">
+        <span class="inline-flex items-center gap-2">
+          <span class="h-7 w-7 rounded-lg bg-white/10 flex items-center justify-center text-sm font-semibold">M</span>
+          <span class="text-[15px] font-semibold tracking-tight">MathMaster</span>
+        </span>
+      </div>
+
+      <div class="px-6 pt-5 pb-2 text-[11px] uppercase tracking-[0.14em] text-slate-500">
+        Test syllabus (Nov 29)
+      </div>
+
+      <nav class="px-3 flex-1 overflow-y-auto">
+        <!-- Ch6 -->
+        <a href="index.html"
+           class="w-full flex items-center rounded-xl text-[13px] px-3 py-2 text-slate-400 hover:bg-slate-800/60 hover:text-slate-100 transition">
+          <span class="mr-3 h-6 w-6 flex items-center justify-center rounded-md border border-slate-700 text-[11px]">6</span>
+          <div class="text-left leading-snug">
+            Ch-6: Algebraic<br />Expressions
+          </div>
+        </a>
+
+        <!-- Active Ch7 -->
+        <a href="ch7-simple.html"
+           class="mt-1 w-full flex items-center justify-between rounded-xl bg-gradient-to-r from-gemBlue to-sky-500 text-[13px] px-3 py-3 text-white shadow-lg">
+          <div class="flex items-start gap-3">
+            <span
+              class="mt-0.5 h-6 w-6 flex items-center justify-center rounded-md bg-white/20 text-[11px] font-semibold">
+              7
+            </span>
+            <div class="text-left">
+              <div class="text-[12px] uppercase tracking-[0.2em] text-slate-100/70 mb-0.5">Ch-7</div>
+              <div class="text-[13px] leading-snug font-medium">
+                Simple Linear<br />Equations
+              </div>
+            </div>
+          </div>
+          <span class="ml-2 text-slate-100 text-xs">&gt;</span>
+        </a>
+
+        <!-- Ch8 -->
+        <a href="ch8-ratio.html"
+           class="mt-1 w-full flex items-center rounded-xl text-[13px] px-3 py-2 text-slate-400 hover:bg-slate-800/60 hover:text-slate-100 transition">
+          <span class="mr-3 h-6 w-6 flex items-center justify-center rounded-md border border-slate-700 text-[11px]">8</span>
+          <div class="text-left leading-snug">
+            Ch-8: Ratio
+          </div>
+        </a>
+      </nav>
+
+      <div class="mt-auto px-4 pb-4 pt-2">
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/70">
+          <div class="flex items-center gap-3">
+            <div class="h-7 w-7 rounded-full bg-slate-600 flex items-center justify-center text-[11px] font-semibold">
+              KV
+            </div>
+            <div class="text-xs">
+              <div class="font-medium">Student View</div>
+              <div class="text-[11px] text-emerald-400 flex items-center gap-1">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                Online
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="flex-1 flex justify-center">
+      <div class="w-full max-w-6xl px-4 sm:px-6 lg:px-10 py-6 lg:py-10">
+
+        <!-- Desktop top bar -->
+        <div class="hidden lg:flex items-center justify-between mb-6">
+          <div class="text-[15px] font-semibold tracking-tight">Gemini</div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-slate-500">MathMaster</span>
+            <div class="h-8 w-8 rounded-full overflow-hidden bg-slate-300 flex items-center justify-center text-xs font-semibold text-white">
+              KV
+            </div>
+          </div>
+        </div>
+
+        <!-- Breadcrumb -->
+        <div class="hidden lg:flex items-center gap-2 text-xs font-medium text-slate-500 mb-6">
+          <span class="px-2 py-1 rounded-full bg-gemBlueSoft text-gemBlue uppercase tracking-[0.18em] text-[10px]">
+            Chapter 7
+          </span>
+          <span class="h-3 w-px bg-slate-300"></span>
+          <span>Grade 6–8 Math</span>
+        </div>
+
+        <!-- Heading -->
+        <section class="mb-6">
+          <h1 class="text-2xl lg:text-[28px] leading-tight font-semibold text-slate-900 mb-2">
+            Simple Linear Equations
+          </h1>
+          <p class="text-sm text-slate-600 max-w-xl">
+            An equation is like a balance scale.
+          </p>
+        </section>
+
+        <!-- The Balance Scale card -->
+        <section class="mb-10">
+          <div class="bg-white shadow-sm rounded-2xl border border-gemBorder overflow-hidden">
+            <div class="px-7 pt-5 pb-3 text-sm text-slate-600">
+              <p>
+                The equals sign (=) is the center of the scale. Whatever is on the left must weigh exactly the same as what is on the right.
+              </p>
+            </div>
+
+            <div class="border-t border-gemBorder bg-gemCard px-7 pt-3 pb-7">
+              <div class="flex items-center gap-2 text-xs font-medium text-slate-500 mb-3">
+                <span class="inline-flex items-center justify-center h-5 w-5 rounded-full border border-slate-300 text-[10px]">
+                  ⚖️
+                </span>
+                <span>THE BALANCE SCALE</span>
+              </div>
+
+              <!-- main interactive area -->
+              <div class="bg-white rounded-xl border border-gemBorder px-6 pt-8 pb-6 flex flex-col items-center">
+                <!-- fake balance image using shapes -->
+                <div class="w-full max-w-2xl mb-8">
+                  <div class="relative h-40 flex items-end justify-center">
+                    <!-- beam -->
+                    <div class="absolute left-8 right-8 top-16 h-1 bg-slate-800 rotate-6 origin-center"></div>
+
+                    <!-- fulcrum -->
+                    <div class="absolute top-16 h-8 w-10 bg-slate-800 clip-path-triangle mx-auto left-1/2 -translate-x-1/2"
+                         style="clip-path: polygon(50% 0%, 0% 100%, 100% 100%);">
+                    </div>
+
+                    <!-- left tray -->
+                    <div class="absolute left-16 bottom-4">
+                      <div class="bg-gradient-to-b from-gemBlueSoft to-white border border-gemBorder rounded-lg px-4 py-4 shadow-sm rotate-3">
+                        <div class="mx-auto mb-1 flex items-center justify-center rounded-full bg-gemBlueSoft text-gemBlue text-xs h-8 w-8 font-semibold">
+                          X
+                        </div>
+                        <div class="text-[11px] text-center text-slate-500">+5</div>
+                      </div>
+                    </div>
+
+                    <!-- right tray -->
+                    <div class="absolute right-16 bottom-4">
+                      <div class="bg-white border border-gemBorder rounded-lg px-5 py-4 shadow-sm -rotate-3 flex items-center justify-center">
+                        <div class="text-[15px] font-semibold text-slate-800">15</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- solve for X row -->
+                <div class="w-full max-w-2xl text-xs sm:text-sm text-slate-700">
+                  <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+                    <span class="text-slate-500">Solve for x:</span>
+                    <span class="inline-flex items-center rounded-full bg-gemBlueSoft/60 text-gemBlue text-xs px-3 py-1 font-medium">
+                      x + 5 = 15
+                    </span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row items-center gap-3">
+                    <div class="flex-1 w-full">
+                      <input type="range" min="0" max="15" value="5"
+                             class="w-full accent-gemBlue">
+                    </div>
+                    <div class="flex items-center gap-1 text-xs">
+                      <span class="text-slate-500 uppercase tracking-[0.18em]">VALUE OF X:</span>
+                      <span class="text-sm font-semibold text-slate-800">5</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Homework scan banner -->
+        <section class="mb-4">
+          <div class="rounded-2xl border border-transparent bg-gradient-to-r from-gemPurpleStart to-gemPurpleEnd px-8 py-7 text-white shadow-[0_18px_45px_rgba(88,28,135,0.35)] max-w-3xl">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <div class="mt-1 h-9 w-9 rounded-full bg-white/15 flex items-center justify-center">
+                  <span class="text-lg">📷</span>
+                </div>
+                <div>
+                  <div class="font-semibold text-[15px] mb-1">
+                    Stuck on a problem?
+                  </div>
+                  <p class="text-[13px] text-white/80 max-w-md leading-relaxed">
+                    Upload a photo of your handwritten equation. Our AI will analyze your steps and help you fix mistakes!
+                  </p>
+                </div>
+              </div>
+              <button
+                class="inline-flex items-center gap-2 rounded-full bg-white text-[13px] font-medium text-slate-900 px-4 py-2 shadow-sm whitespace-nowrap">
+                <span class="h-6 w-6 rounded-full bg-gradient-to-r from-gemPurpleStart to-sky-400 flex items-center justify-center text-xs text-white">
+                  ◆
+                </span>
+                Try Homework Scan
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MENU TOGGLE -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var overlay = document.getElementById('menu-overlay');
+
+      function toggleMenu() {
+        mobileMenu.classList.toggle('-translate-x-full');
+        mobileMenu.classList.toggle('translate-x-0');
+        overlay.classList.toggle('hidden');
+      }
+
+      menuBtn.addEventListener('click', toggleMenu);
+      overlay.addEventListener('click', toggleMenu);
+    });
+  </script>
+</body>
+</html>
